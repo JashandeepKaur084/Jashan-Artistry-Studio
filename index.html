@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jashan Artistry Studio | Inspiring Imagination. Creating Possibilities.</title>
+<style>
+:root{
+  --pink:#f43f78; --yellow:#ffc94a; --teal:#22a6a6; --navy:#12364a;
+  --cream:#fffaf1; --mint:#e9faf6; --lav:#f3edff; --peach:#fff0e8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--navy);background:var(--cream);line-height:1.6}
+nav{position:sticky;top:0;z-index:20;background:#fffdf8dd;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:15px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:800;color:var(--navy)} .logo span{color:var(--pink)}
+nav a{color:var(--navy);text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:var(--pink);color:white;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+.hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 7%;gap:40px;background:linear-gradient(135deg,#fffaf1,#eefbf9)}
+.badge{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--teal)}
+h1{font-size:clamp(45px,6vw,78px);line-height:1.02;margin:15px 0}
+h1 .pink{color:var(--pink)} h1 .yellow{color:#e6a800}
+.hero p{font-size:18px;max-width:600px;margin-bottom:25px}
+.artboard{min-height:420px;border-radius:38% 62% 45% 55% / 55% 42% 58% 45%;background:linear-gradient(145deg,#ffd6e3,#c8f5ef);display:flex;align-items:center;justify-content:center;box-shadow:0 25px 50px #12364a20;position:relative;overflow:hidden}
+.paint{font-size:100px;transform:rotate(-8deg)} .artboard:after{content:"🎨 ✂️ 🌈 🦋 🌸";position:absolute;font-size:38px;bottom:45px;letter-spacing:12px}
+section{padding:80px 7%}.section-title{text-align:center;margin-bottom:45px}.section-title small{color:var(--pink);font-weight:800;letter-spacing:2px}.section-title h2{font-size:38px;margin-top:5px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-card{background:white;border-radius:28px;padding:45px;box-shadow:0 12px 35px #12364a12}
+.quote{background:#ffe3ed;border-radius:28px;padding:35px;font-size:28px;font-weight:700;text-align:center;transform:rotate(2deg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:28px;border-radius:24px;background:white;box-shadow:0 10px 30px #12364a12}.card:nth-child(2){background:#fff1bf}.card:nth-child(3){background:#dff8f0}.card:nth-child(4){background:#eee5ff}.card:nth-child(5){background:#ffe4d7}.card:nth-child(6){background:#dff4ff}.icon{font-size:42px}.card h3{margin:8px 0}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.gallery div{height:180px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#ffd9e6,#fff0b9)}.gallery div:nth-child(2n){background:linear-gradient(135deg,#d9f7ef,#e9ddff)}
+.testimonials{background:var(--mint)} .test{background:white;padding:25px;border-radius:22px}.stars{color:#f5ae00}
+.contact{background:var(--navy);color:white;text-align:center}.contact h2{font-size:40px}.contact p{margin:15px auto 25px;max-width:600px}.contact .btn{background:var(--yellow);color:var(--navy)}
+footer{background:#0b2939;color:#cce0e8;text-align:center;padding:25px;font-size:13px}
+@media(max-width:850px){nav div:last-child{display:none}.hero,.about{grid-template-columns:1fr}.hero{padding-top:45px}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}section{padding:55px 5%}.hero{padding:45px 5%}.artboard{min-height:300px}}
+
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 25px}.hero-tags span{background:#fff;border:1px solid #eee;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 5px 14px #12364a10}
+.artboard{cursor:pointer;transition:.35s}.artboard:hover{transform:rotate(-2deg) scale(1.02)}.artboard .spark{position:absolute;font-size:25px;animation:float 3s ease-in-out infinite}.spark.s1{top:45px;left:55px}.spark.s2{top:90px;right:60px;animation-delay:.6s}.spark.s3{bottom:100px;left:70px;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}.reveal.visible{opacity:1;transform:none}
+.vm{background:linear-gradient(135deg,#fff7e8,#f1fbf8)}.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.vm-card{padding:35px;border-radius:28px;background:white;box-shadow:0 12px 35px #12364a12;border:1px solid #ffffff}.vm-card.vision{background:linear-gradient(135deg,#fff0b8,#fff)}.vm-card.mission{background:linear-gradient(135deg,#e9ddff,#fff)}.vm-label{font-size:12px;letter-spacing:2px;font-weight:900;color:var(--pink)}.vm-card h3{font-size:30px;margin:8px 0}.vm-quote{font-size:25px;font-weight:800;line-height:1.3;margin:15px 0}.vm-card p{color:#52636d}
+.originals{background:#fff}.originals .card{cursor:pointer;position:relative;overflow:hidden;transition:.3s}.originals .card:hover{transform:translateY(-8px) rotate(-1deg)}.originals .card .tap{font-size:11px;font-weight:800;color:#a35b77;margin-top:12px}
+.modal{position:fixed;inset:0;background:#0b2939b8;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.open{display:flex}.modal-box{background:#fffaf1;max-width:620px;width:100%;border-radius:30px;padding:35px;position:relative;box-shadow:0 30px 80px #0004}.modal-close{position:absolute;right:15px;top:12px;border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}.modal-box h3{font-size:30px;margin-bottom:8px}.modal-box p{color:#52636d}.modal-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.modal-btns button{border:0;border-radius:20px;padding:10px 15px;background:#ffe3ed;color:var(--navy);font-weight:800;cursor:pointer}.modal-result{margin-top:18px;padding:15px;border-radius:16px;background:#e9faf6;display:none;font-weight:700}
+@media(max-width:850px){.vm-grid{grid-template-columns:1fr}.navlinks{}}
+</style>
+<style>
+
+/* =====================================
+   ENQUIRE NOW BUTTON
+===================================== */
+
+.enquire-btn{
+  transition:transform .3s ease,
+             box-shadow .3s ease;
+}
+
+.enquire-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 10px 25px #f43f7838;
+}
+
+
+/* =====================================
+   ENQUIRY MODAL
+===================================== */
+
+.enquiry-modal{
+  position:fixed;
+  inset:0;
+  background:#12364ac9;
+  backdrop-filter:blur(8px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  z-index:200;
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:
+    opacity .35s ease,
+    visibility .35s ease;
+}
+
+.enquiry-modal.open{
+  opacity:1;
+  visibility:visible;
+}
+
+
+/* =====================================
+   FORM BOX
+===================================== */
+
+.enquiry-box{
+  position:relative;
+
+  width:100%;
+  max-width:650px;
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  background:linear-gradient(
+    145deg,
+    #fffaf1,
+    #ffffff
+  );
+
+  border-radius:32px;
+
+  padding:38px;
+
+  box-shadow:
+    0 30px 80px #0005,
+    0 0 0 1px #ffffff;
+
+  transform:
+    translateY(35px)
+    scale(.94)
+    rotate(-1deg);
+
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.enquiry-modal.open .enquiry-box{
+  transform:
+    translateY(0)
+    scale(1)
+    rotate(0);
+}
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.enquiry-close{
+  position:absolute;
+
+  top:15px;
+  right:15px;
+
+  width:40px;
+  height:40px;
+
+  border:0;
+  border-radius:50%;
+
+  background:#ffe3ed;
+
+  color:var(--navy);
+
+  font-size:25px;
+
+  cursor:pointer;
+
+  transition:.3s ease;
+}
+
+.enquiry-close:hover{
+  background:var(--pink);
+  color:white;
+
+  transform:
+    rotate(90deg)
+    scale(1.08);
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.enquiry-header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.enquiry-header h2{
+  font-family:
+    "Trebuchet MS",
+    Arial,
+    sans-serif;
+
+  font-size:32px;
+  font-weight:900;
+
+  color:var(--navy);
+
+  margin:5px 0 8px;
+}
+
+.enquiry-header p{
+  font-size:15px;
+  color:#52636d;
+  line-height:1.6;
+}
+
+.enquiry-sparkle{
+  display:inline-block;
+
+  font-size:28px;
+  color:var(--yellow);
+
+  animation:
+    enquirySparkle 2s ease-in-out infinite;
+}
+
+@keyframes enquirySparkle{
+
+  0%,100%{
+    transform:
+      scale(1)
+      rotate(0deg);
+  }
+
+  50%{
+    transform:
+      scale(1.3)
+      rotate(20deg);
+  }
+
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.form-group{
+  margin-bottom:17px;
+}
+
+.form-group label{
+  display:block;
+
+  font-size:13px;
+  font-weight:800;
+
+  color:var(--navy);
+
+  margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+  width:100%;
+
+  padding:12px 14px;
+
+  border:2px solid #eee3e7;
+
+  border-radius:14px;
+
+  background:#fff;
+
+  color:var(--navy);
+
+  font-family:inherit;
+  font-size:14px;
+
+  outline:none;
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
+}
+
+.form-group textarea{
+  resize:vertical;
+  min-height:95px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+  border-color:var(--pink);
+
+  box-shadow:
+    0 0 0 4px #f43f7815;
+
+  transform:translateY(-1px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+  color:#a7afb4;
+}
+
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.enquiry-submit{
+
+  width:100%;
+
+  border:0;
+
+  padding:14px 20px;
+
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--pink),
+      #ef5d91
+    );
+
+  color:white;
+
+  font-family:inherit;
+
+  font-size:15px;
+  font-weight:900;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 10px 25px #f43f7830;
+
+  transition:.3s ease;
+}
+
+.enquiry-submit:hover{
+
+  transform:
+    translateY(-3px)
+    scale(1.01);
+
+  box-shadow:
+    0 15px 30px #f43f7845;
+}
+
+
+/* =====================================
+   SUCCESS MESSAGE
+===================================== */
+
+.enquiry-success{
+
+  display:none;
+
+  margin-top:18px;
+
+  padding:17px;
+
+  border-radius:18px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+
+  text-align:center;
+
+  font-size:14px;
+  font-weight:700;
+
+  line-height:1.6;
+
+  animation:
+    successPop .4s ease;
+}
+
+@keyframes successPop{
+
+  from{
+    opacity:0;
+    transform:scale(.9);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:600px){
+
+  .enquiry-box{
+    padding:28px 20px;
+    border-radius:25px;
+  }
+
+  .enquiry-header h2{
+    font-size:27px;
+  }
+
+  .form-row{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+}
+
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Jashan <span>ARTISTRY</span> Studio</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#vision">Vision & Mission</a>
+    <a href="#activities">Activities</a>
+    <a href="#originals">Jashan Originals</a>
+    <a href="#workshops">Workshops</a>
+    <!-- <a href="#gallery">Gallery</a> -->
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="btn enquire-btn" onclick="openEnquiry()">
+  ✨ Enquire Now
+  </button>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1><span class="pink">Imagine.</span><br><span class="yellow">Create.</span><br><span style="color:var(--teal)">Explore.</span><br><span style="color:var(--green)">Grow.</span></h1>
+    <p>Welcome to <b><i>Jashan Artistry Studio</i></b> — a creative space where children learn, experiment, imagine and express themselves through colourful, hands-on art, craft and innovative projects.</p><div class="hero-tags"><span>✨ Imagine</span><span>👐 Create</span><span>🔍 Explore</span><span>🌱 Grow</span></div>
+    <a class="btn" href="#workshops">Explore Workshops →</a>
+  </div>
+  <div class="artboard" onclick="openModal('magic')"><div class="paint">🖌️</div><div class="spark s1">✦</div><div class="spark s2">🦋</div><div class="spark s3">🌸</div></div>
+</header>
+
+<section id="about">
+  <div class="section-title"><small>ABOUT US</small><h2>More Than Just Art</h2></div>
+  <div class="about">
+    <div class="about-card"><p>Jashan Artistry is a creative-learning initiative designed to make art fun, engaging and meaningful for children. Our sessions encourage imagination, confidence, self-expression and hands-on learning.</p><br><p><b>Our promise:</b> Every child gets the freedom to create something they can proudly call their own.</p></div>
+    <style>
+    .quote {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        margin: 20px auto;
+        text-align: center;
+
+        font-family: "Comic Sans MS", cursive;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.35;
+
+        cursor: pointer;
+        animation: quoteFloat 4s ease-in-out infinite;
+        transition: transform 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .quote .dreams {
+        color: #f31a1ae8;
+        display: inline-block;
+    }
+
+    .quote:hover {
+        animation-play-state: paused;
+        transform: scale(1.08) rotate(-1deg);
+
+        text-shadow:
+            0 0 5px rgba(246,201,69,0.7),
+            0 0 15px rgba(244,124,155,0.45);
+    }
+
+    /* Floating sparkles */
+    .quote::before,
+    .quote::after {
+        content: "✦";
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s ease;
+    }
+
+    .quote::before {
+        top: -12px;
+        left: 5%;
+    }
+
+    .quote::after {
+        bottom: -10px;
+        right: 5%;
+    }
+
+    .quote:hover::before {
+        opacity: 1;
+        transform: translateY(-8px) rotate(25deg) scale(1.3);
+    }
+
+    .quote:hover::after {
+        opacity: 1;
+        transform: translateY(7px) rotate(-20deg) scale(1.3);
+    }
+
+    /* Gentle floating effect */
+    @keyframes quoteFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+    </style>
+
+    <div class="quote">
+        “Small hands,<br>
+        <span class="dreams">Big dreams!!</span> 💛”
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="vm reveal">
+  <div class="section-title"><small>THE HEART OF THE STUDIO</small><h2>Vision & Mission</h2></div>
+  <div class="vm-grid">
+    <div class="vm-card vision">
+      <div class="vm-label"><h2>OUR VISION 🌟</h2></div>
+      <div class="vm-quote">“Inspiring imagination. Creating possibilities.”</div>
+      <p>We want to create a space where imagination has no boundaries, children feel confident to experiment, and creative ideas can become something real.</p>
+    </div>
+    <div class="vm-card mission">
+      <div class="vm-label"><h2>OUR MISSION 🎯</h2></div>
+      <div class="vm-quote">“To turn ideas into creativity through innovative, hands-on art and craft experiences that inspire children to imagine, create, and grow.”</div>
+      <p>Our workshops encourage children to learn by doing, explore new techniques, express their individuality and discover the joy of creating.</p>
+    </div>
+  </div>
+</section>
+
+<section id="activities" style="background:#fff">
+  <div class="section-title"><small>WHAT WE OFFER</small><h2>Art & Craft Activities</h2></div>
+  <div class="grid">
+    <div class="card"><div class="icon">🎨</div><h3>Drawing & Painting</h3><p>Sketching, colouring, watercolour and beginner-friendly painting.</p></div>
+    <div class="card"><div class="icon">✂️</div><h3>Paper Crafts</h3><p>3D crafts, greeting cards and creative paper projects.</p></div>
+    <div class="card"><div class="icon">♻️</div><h3>Best Out of Waste</h3><p>Turn everyday materials into fun and imaginative creations.</p></div>
+    <div class="card"><div class="icon">🧱</div><h3>Clay & Mixed Media</h3><p>Model, shape, design and explore different textures.</p></div>
+    <div class="card"><div class="icon">🎉</div><h3>Festival Crafts</h3><p>Creative activities for Diwali, Christmas, Rakhi and special days.</p></div>
+    <div class="card"><div class="icon">🌀</div><h3>Mandala Art</h3><p>Discover the joy of patterns, colors and symmetry through beautiful mandala creations.</p></div>
+  </div>
+</section>
+
+<section id="originals" class="originals reveal">
+  <div class="section-title"><small>OUR CREATIVE PLAYGROUND</small><h2>Jashan Originals ✨</h2></div>
+  <div class="grid">
+    <div class="card" onclick="openModal('nature')"><div class="icon">🌿</div><h3>Nature Inside Nature</h3><p>A leaf becomes a miniature world of mountains, rivers, forests and tiny stories.</p><div class="tap">Tap to explore →</div></div>
+    <div class="card" onclick="openModal('garden')"><div class="icon">🌸</div><h3>Secret Garden Card</h3><p>A layered card that unfolds into a little 3D garden with a hidden message.</p><div class="tap">Tap to explore →</div></div>
+    <div class="card" onclick="openModal('magic')"><div class="icon">🪄</div><h3>Magic Reveal Art</h3><p>Pull, rotate or reveal a layer to transform an ordinary picture into a surprise scene.</p><div class="tap">Tap to explore →</div></div>
+    <div class="card" onclick="openModal('wheel')"><div class="icon">🌀</div><h3>Rotating Story Wheel</h3><p>One artwork, multiple stages — children rotate the wheel to tell a visual story.</p><div class="tap">Tap to explore →</div></div>
+    <div class="card" onclick="openModal('butterfly')"><div class="icon">🦋</div><h3>Butterfly Within Butterfly</h3><p>Nested patterns and butterflies create a playful visual journey from large to tiny.</p><div class="tap">Tap to explore →</div></div>
+    <div class="card" onclick="openModal('shadow')"><div class="icon">🌙</div><h3>Light & Shadow Reveal</h3><p>Artwork that changes under light, revealing hidden shapes, messages or stories.</p><div class="tap">Tap to explore →</div></div>
+  </div>
+</section>
+
+<section id="workshops">
+  <div class="section-title"><small>PROGRAMS</small><h2>Creative Workshops</h2></div>
+  <div class="grid">
+    <div class="card"><div class="icon">🌈</div><h3>Weekend Sessions</h3><p>Fun Saturday/Sunday creative sessions for small groups.</p></div>
+    <div class="card"><div class="icon">🏫</div><h3>School Collaborations</h3><p>One-time workshops and structured art & craft programs for schools.</p></div>
+    <div class="card"><div class="icon">☀️</div><h3>Holiday Camps</h3><p>Multi-day summer, winter and festival-themed creative camps.</p></div>
+    <div class="card"><div class="icon">🎂</div><h3>Art Birthday Parties</h3><p>Creative, memorable art activities for children's celebrations.</p></div>
+    <div class="card"><div class="icon">🎁</div><h3>DIY Craft Kits</h3><p>Take-home creative kits with guided activities.</p></div>
+    <div class="card"><div class="icon">👩‍👧</div><h3>Parent & Child</h3><p>Shared creative experiences for families.</p></div>
+  </div>
+</section>
+
+<!-- <section id="gallery" style="background:var(--peach)">
+  <div class="section-title"><small>PLACEHOLDER PORTFOLIO</small><h2>Little Hands, Big Creations</h2></div>
+  <div class="gallery">
+    <div>🌈</div><div>🌸</div><div>🦋</div><div>🎨</div><div>🦉</div><div>🌳</div>
+  </div>
+  <p style="text-align:center;margin-top:22px;color:#65727b">Replace these placeholders with your real artwork and workshop photos as Jashan Artistry grows.</p>
+</section> -->
+
+<!-- <section class="testimonials">
+  <div class="section-title"><small>FUTURE TESTIMONIALS</small><h2>Happy Parents, Happy Kids</h2></div>
+  <div class="grid">
+    <div class="test"><div class="stars">★★★★★</div><p>“My daughter absolutely loved the workshop and came home excited to show us her artwork.”</p><b>— Parent, Placeholder</b></div>
+    <div class="test"><div class="stars">★★★★★</div><p>“The activities were creative, engaging and very well planned.”</p><b>— Parent, Placeholder</b></div>
+    <div class="test"><div class="stars">★★★★★</div><p>“A wonderful creative experience for children. Highly recommended.”</p><b>— Parent, Placeholder</b></div>
+  </div>
+</section> -->
+
+<section class="contact" id="contact">
+  <h2>Let's Create Something Beautiful Together! 💛</h2>
+  <p>Interested in a weekend session, school collaboration, workshop or creative event?</p>
+  <button class="btn enquire-btn" onclick="openEnquiry()">Send an Enquiry →</button>
+</section>
+
+<footer>
+  <b>Jashan Artistry Studio</b> · Imagine • Create • Explore • Grow<br>
+  © 2026 Jashan Artistry Studio · Inspiring imagination. Creating possibilities.
+</footer>
+
+<div class="modal" id="ideaModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3 id="modalTitle">Let's explore an idea 🎨</h3>
+    <p id="modalText">Creative ideas can become beautiful hands-on projects.</p>
+    <div class="modal-btns">
+      <button onclick="showResult('child')">👧 For children</button>
+      <button onclick="showResult('school')">🏫 For schools</button>
+      <button onclick="showResult('new')">💡 Create something new</button>
+    </div>
+    <div class="modal-result" id="modalResult"></div>
+  </div>
+</div>
+<script>
+const ideaData={
+ nature:['Nature Inside Nature','A visual illusion where a familiar leaf becomes a tiny world. Try it as a drawing, layered paper artwork or mixed-media project.'],
+ garden:['Secret Garden Card','A fold-and-reveal paper project where a simple card opens into a miniature 3D garden.'],
+ magic:['Magic Reveal Art','An interactive picture that changes when a strip is pulled, a layer is lifted or a hidden panel is revealed.'],
+ wheel:['Rotating Story Wheel','A circular paper mechanism that lets children build a story step-by-step by rotating the artwork.'],
+ butterfly:['Butterfly Within Butterfly','A detailed pattern artwork built around nested butterflies, shapes and repeating motifs.'],
+ shadow:['Light & Shadow Reveal','A creative experiment where light and paper cut-outs reveal a second image or message.']
+};
+function openModal(key){const d=ideaData[key]||['Create something new ✨','Start with a question: “What if art could move, reveal, transform or tell a story?”'];document.getElementById('modalTitle').textContent=d[0];document.getElementById('modalText').textContent=d[1];document.getElementById('modalResult').style.display='none';document.getElementById('ideaModal').classList.add('open')}
+function closeModal(){document.getElementById('ideaModal').classList.remove('open')}
+function showResult(type){
+ const r=document.getElementById('modalResult');
+ const text={child:'For children: keep it playful, age-appropriate and hands-on — with a finished creation they can proudly take home.',school:'For schools: the idea can become a themed workshop, class project or collaborative display piece.',new:'Jashan Artistry is a place for new ideas. Bring a “what if?” and turn it into an original creative experiment.'};
+ r.textContent=text[type];r.style.display='block';
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+<!-- ================================
+     ENQUIRY MODAL
+================================ -->
+
+<div class="enquiry-modal" id="enquiryModal">
+
+  <div class="enquiry-box">
+
+    <button class="enquiry-close" onclick="closeEnquiry()">×</button>
+
+    <div class="enquiry-header">
+      <div class="enquiry-sparkle">✦</div>
+
+      <h2>Let's Create Together! 🌸</h2>
+
+      <p>
+        Tell us a little about what you'd like to create,
+        learn or explore.
+      </p>
+    </div>
+
+    <form id="enquiryForm" action="https://formsubmit.co/jashantest123@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="🌸 New Jashan Artistry Studio Enquiry">
+
+    <input type="hidden" name="_template" value="table">
+
+    <input type="hidden" name="_captcha" value="true">
+
+    <input type="text" name="_honey" style="display:none">
+
+      <div class="form-row">
+
+        <div class="form-group">
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your email address"
+                required
+            >
+        </div>
+        
+        
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          <input
+            type="text"
+            name="parentName"
+            placeholder="Your name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Child's Name</label>
+          <input
+            type="text"
+            name="childName"
+            placeholder="Child's name"
+            required
+          >
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Age / Class</label>
+          <input
+            type="text"
+            name="ageClass"
+            placeholder="e.g. Class 5 / 10 years"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Your number"
+            required
+          >
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>I'm interested in</label>
+
+        <select name="workshop" required>
+
+          <option value="" disabled selected>
+            Choose a creative activity
+          </option>
+
+          <option>🎨 Drawing & Painting</option>
+          <option>🌸 Mandala Art</option>
+          <option>✂️ Art & Craft</option>
+          <option>🖍️ Creative Projects</option>
+          <option>🤖 Programming & AI Workshops</option>
+          <option>🌈 School Workshop / Collaboration</option>
+          <option>✨ Other</option>
+
+        </select>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input
+            type="date"
+            name="date"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Mode</label>
+
+          <select name="mode">
+
+            <option value="" disabled selected>
+              Select mode
+            </option>
+
+            <option>🏫 At School</option>
+            <option>🎨 Offline / Studio</option>
+            <option>💻 Online</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Tell us more</label>
+
+        <textarea
+          name="message"
+          rows="4"
+          placeholder="What would you like to know about the workshop?"
+        ></textarea>
+
+      </div>
+
+      <button type="submit" class="enquiry-submit">
+        ✨ Send Enquiry
+      </button>
+
+      <div class="enquiry-success" id="enquirySuccess">
+
+        🌸 Thank you for your interest!
+
+        <br>
+
+        Your enquiry has been received.
+        We'll be happy to connect with you soon. 💛
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+function openEnquiry(){
+
+  document
+    .getElementById("enquiryModal")
+    .classList.add("open");
+
+  document.body.style.overflow="hidden";
+
+}
+
+
+function closeEnquiry(){
+
+  document
+    .getElementById("enquiryModal")
+    .classList.remove("open");
+
+  document.body.style.overflow="";
+
+}
+
+
+/* Close when clicking outside the form */
+
+document
+  .getElementById("enquiryModal")
+  .addEventListener("click",function(e){
+
+    if(e.target === this){
+      closeEnquiry();
+    }
+
+  });
+
+
+/* Close with Escape key */
+
+document.addEventListener("keydown",function(e){
+
+  if(e.key === "Escape"){
+    closeEnquiry();
+  }
+
+});
+
+</script>
+</body>
+</html>
